@@ -1,6 +1,7 @@
 """Tests for CIQ cache."""
 
 import time
+
 from ciq_mcp.core.cache import CIQCache
 
 
@@ -21,7 +22,6 @@ def test_cache_expiry():
     cache = CIQCache(maxsize=100)
     # Set with very short TTL
     from ciq_mcp.core.cache import CACHE_TTL
-    original = CACHE_TTL.get("prices", 30)
     CACHE_TTL["test_short"] = 0  # Expire immediately
     cache.set("test_func", {"data": 42}, "test_short", "arg1")
     time.sleep(0.01)

@@ -1,20 +1,19 @@
 """Market data handlers — prices, capitalization, history metadata."""
 
 import logging
-from typing import Optional
-
-from ciq_mcp._mcp_instance import mcp
-from ciq_mcp.utils import call_kfinance_async, parse_date, to_enum
 
 from kfinance.client.models.date_and_period_models import Periodicity
 from kfinance.domains.capitalizations.capitalization_models import Capitalization
-from kfinance.domains.prices.price_tools import (
-    get_prices_from_identifiers,
-    get_history_metadata_from_identifiers,
-)
 from kfinance.domains.capitalizations.capitalization_tools import (
     get_capitalizations_from_identifiers,
 )
+from kfinance.domains.prices.price_tools import (
+    get_history_metadata_from_identifiers,
+    get_prices_from_identifiers,
+)
+
+from ciq_mcp._mcp_instance import mcp
+from ciq_mcp.utils import call_kfinance_async, parse_date, to_enum
 
 logger = logging.getLogger(__name__)
 
@@ -22,8 +21,8 @@ logger = logging.getLogger(__name__)
 @mcp.tool()
 async def ciq_prices(
     identifiers: list[str],
-    start_date: Optional[str] = None,
-    end_date: Optional[str] = None,
+    start_date: str | None = None,
+    end_date: str | None = None,
     periodicity: str = "day",
     adjusted: bool = True,
 ) -> str:
@@ -54,8 +53,8 @@ async def ciq_prices(
 async def ciq_capitalization(
     identifiers: list[str],
     capitalization: str = "market_cap",
-    start_date: Optional[str] = None,
-    end_date: Optional[str] = None,
+    start_date: str | None = None,
+    end_date: str | None = None,
 ) -> str:
     """Get market cap, TEV, or shares outstanding for securities.
 

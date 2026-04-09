@@ -2,14 +2,14 @@
 
 import logging
 
+from kfinance.domains.mergers_and_acquisitions.merger_and_acquisition_tools import (
+    get_advisors_for_company_in_transaction_from_identifier,
+    get_merger_info_from_transaction_id,
+    get_mergers_from_identifiers,
+)
+
 from ciq_mcp._mcp_instance import mcp
 from ciq_mcp.utils import call_kfinance_async
-
-from kfinance.domains.mergers_and_acquisitions.merger_and_acquisition_tools import (
-    get_mergers_from_identifiers,
-    get_merger_info_from_transaction_id,
-    get_advisors_for_company_in_transaction_from_identifier,
-)
 
 logger = logging.getLogger(__name__)
 

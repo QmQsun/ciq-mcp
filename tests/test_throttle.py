@@ -1,6 +1,7 @@
 """Tests for rate limiter."""
 
 import pytest
+
 from ciq_mcp.core.throttle import RequestThrottle, ThrottleExceededError
 
 

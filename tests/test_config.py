@@ -1,6 +1,5 @@
 """Tests for config loading."""
 
-import os
 from ciq_mcp.core.config import CIQMCPConfig, _load_env
 
 

@@ -1,10 +1,6 @@
 """Funding handlers — summary, rounds, round details."""
 
 import logging
-from typing import Optional
-
-from ciq_mcp._mcp_instance import mcp
-from ciq_mcp.utils import call_kfinance_async, build_kwargs, parse_date, to_enum
 
 from kfinance.domains.rounds_of_funding.rounds_of_funding_models import RoundsOfFundingRole
 from kfinance.domains.rounds_of_funding.rounds_of_funding_tools import (
@@ -12,6 +8,9 @@ from kfinance.domains.rounds_of_funding.rounds_of_funding_tools import (
     get_rounds_of_funding_from_identifiers,
     get_rounds_of_funding_info_from_transaction_ids,
 )
+
+from ciq_mcp._mcp_instance import mcp
+from ciq_mcp.utils import build_kwargs, call_kfinance_async, parse_date, to_enum
 
 logger = logging.getLogger(__name__)
 
@@ -37,9 +36,9 @@ async def ciq_funding_summary(identifiers: list[str]) -> str:
 async def ciq_funding_rounds(
     identifiers: list[str],
     role: str = "company_raising_funds",
-    start_date: Optional[str] = None,
-    end_date: Optional[str] = None,
-    limit: Optional[int] = None,
+    start_date: str | None = None,
+    end_date: str | None = None,
+    limit: int | None = None,
     sort_order: str = "desc",
 ) -> str:
     """Get funding round overviews: transaction IDs, types, dates.

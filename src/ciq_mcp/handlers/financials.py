@@ -1,24 +1,23 @@
 """Financial data handlers — statements, line items, segments."""
 
 import logging
-from typing import Optional
-
-from ciq_mcp._mcp_instance import mcp
-from ciq_mcp.utils import call_kfinance_async, build_kwargs, to_enum
 
 from kfinance.client.models.date_and_period_models import PeriodType
 from kfinance.domains.line_items.line_item_models import CalendarType
-from kfinance.domains.statements.statement_models import StatementType
-from kfinance.domains.segments.segment_models import SegmentType
-from kfinance.domains.statements.statement_tools import (
-    get_financial_statement_from_identifiers,
-)
 from kfinance.domains.line_items.line_item_tools import (
     get_financial_line_item_from_identifiers,
 )
+from kfinance.domains.segments.segment_models import SegmentType
 from kfinance.domains.segments.segment_tools import (
     get_segments_from_identifiers,
 )
+from kfinance.domains.statements.statement_models import StatementType
+from kfinance.domains.statements.statement_tools import (
+    get_financial_statement_from_identifiers,
+)
+
+from ciq_mcp._mcp_instance import mcp
+from ciq_mcp.utils import build_kwargs, call_kfinance_async, to_enum
 
 logger = logging.getLogger(__name__)
 
@@ -27,14 +26,14 @@ logger = logging.getLogger(__name__)
 async def ciq_financial_statement(
     identifiers: list[str],
     statement: str = "income_statement",
-    period_type: Optional[str] = None,
-    calendar_type: Optional[str] = None,
-    start_year: Optional[int] = None,
-    end_year: Optional[int] = None,
-    start_quarter: Optional[int] = None,
-    end_quarter: Optional[int] = None,
-    num_periods: Optional[int] = None,
-    num_periods_back: Optional[int] = None,
+    period_type: str | None = None,
+    calendar_type: str | None = None,
+    start_year: int | None = None,
+    end_year: int | None = None,
+    start_quarter: int | None = None,
+    end_quarter: int | None = None,
+    num_periods: int | None = None,
+    num_periods_back: int | None = None,
 ) -> str:
     """Get financial statements (balance sheet, income statement, or cashflow).
 
@@ -74,14 +73,14 @@ async def ciq_financial_statement(
 async def ciq_financial_line_item(
     identifiers: list[str],
     line_item: str,
-    period_type: Optional[str] = None,
-    calendar_type: Optional[str] = None,
-    start_year: Optional[int] = None,
-    end_year: Optional[int] = None,
-    start_quarter: Optional[int] = None,
-    end_quarter: Optional[int] = None,
-    num_periods: Optional[int] = None,
-    num_periods_back: Optional[int] = None,
+    period_type: str | None = None,
+    calendar_type: str | None = None,
+    start_year: int | None = None,
+    end_year: int | None = None,
+    start_quarter: int | None = None,
+    end_quarter: int | None = None,
+    num_periods: int | None = None,
+    num_periods_back: int | None = None,
 ) -> str:
     """Get a specific financial line item (revenue, ebitda, net_income, etc.).
 
@@ -121,14 +120,14 @@ async def ciq_financial_line_item(
 async def ciq_segments(
     identifiers: list[str],
     segment_type: str = "business",
-    period_type: Optional[str] = None,
-    calendar_type: Optional[str] = None,
-    start_year: Optional[int] = None,
-    end_year: Optional[int] = None,
-    start_quarter: Optional[int] = None,
-    end_quarter: Optional[int] = None,
-    num_periods: Optional[int] = None,
-    num_periods_back: Optional[int] = None,
+    period_type: str | None = None,
+    calendar_type: str | None = None,
+    start_year: int | None = None,
+    end_year: int | None = None,
+    start_quarter: int | None = None,
+    end_quarter: int | None = None,
+    num_periods: int | None = None,
+    num_periods_back: int | None = None,
 ) -> str:
     """Get business or geographic segments for companies.
 

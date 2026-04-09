@@ -2,12 +2,12 @@
 
 import logging
 
-from ciq_mcp._mcp_instance import mcp
-from ciq_mcp.utils import call_kfinance_async
-
 from kfinance.domains.business_relationships.business_relationship_tools import (
     get_business_relationship_from_identifiers,
 )
+
+from ciq_mcp._mcp_instance import mcp
+from ciq_mcp.utils import call_kfinance_async
 
 logger = logging.getLogger(__name__)
 

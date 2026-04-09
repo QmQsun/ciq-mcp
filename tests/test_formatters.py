@@ -1,6 +1,7 @@
 """Tests for formatters."""
 
 import json
+
 from ciq_mcp.formatters import format_response, truncate_response
 
 

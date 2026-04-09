@@ -1,7 +1,8 @@
 """Shared fixtures for CIQ MCP tests."""
 
-import pytest
 from unittest.mock import MagicMock, patch
+
+import pytest
 
 
 @pytest.fixture
@@ -43,7 +44,7 @@ def mock_kfinance_client():
 @pytest.fixture(autouse=True)
 def mock_session(mock_kfinance_client):
     """Auto-mock the KenshoSession to avoid real API calls."""
-    with patch("ciq_mcp.core.session.KenshoSession") as MockSession:
+    with patch("ciq_mcp.core.session.KenshoSession") as MockSession:  # noqa: N806
         instance = MagicMock()
         instance.client = mock_kfinance_client
         instance._auth_method = "test"

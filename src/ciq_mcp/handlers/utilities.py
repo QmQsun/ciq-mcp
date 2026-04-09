@@ -3,15 +3,15 @@
 import json
 import logging
 
+from kfinance.domains.cusip_and_isin.cusip_and_isin_tools import (
+    get_cusip_or_isin_from_identifiers,
+)
+
 from ciq_mcp._mcp_instance import mcp
 from ciq_mcp.core.cache import get_cache
 from ciq_mcp.core.metrics import get_metrics
 from ciq_mcp.core.session import KenshoSession
 from ciq_mcp.utils import call_kfinance_async
-
-from kfinance.domains.cusip_and_isin.cusip_and_isin_tools import (
-    get_cusip_or_isin_from_identifiers,
-)
 
 logger = logging.getLogger(__name__)
 

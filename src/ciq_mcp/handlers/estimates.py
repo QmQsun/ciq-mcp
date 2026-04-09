@@ -1,17 +1,16 @@
 """Estimates handlers — consensus, target price, guidance, recommendations."""
 
 import logging
-from typing import Optional
-
-from ciq_mcp._mcp_instance import mcp
-from ciq_mcp.utils import call_kfinance_async, build_kwargs, to_enum
 
 from kfinance.client.models.date_and_period_models import EstimatePeriodType, EstimateType
 from kfinance.domains.estimates.estimates_tools import (
-    get_estimates_from_identifiers,
-    get_consensus_target_price_from_identifiers,
     get_analyst_recommendations_from_identifiers,
+    get_consensus_target_price_from_identifiers,
+    get_estimates_from_identifiers,
 )
+
+from ciq_mcp._mcp_instance import mcp
+from ciq_mcp.utils import build_kwargs, call_kfinance_async, to_enum
 
 logger = logging.getLogger(__name__)
 
@@ -20,13 +19,13 @@ logger = logging.getLogger(__name__)
 async def ciq_consensus_estimates(
     identifiers: list[str],
     estimate_type: str = "consensus",
-    period_type: Optional[str] = None,
-    fiscal_start_year: Optional[int] = None,
-    fiscal_end_year: Optional[int] = None,
-    fiscal_start_quarter: Optional[int] = None,
-    fiscal_end_quarter: Optional[int] = None,
-    num_periods_forward: Optional[int] = None,
-    num_periods_backward: Optional[int] = None,
+    period_type: str | None = None,
+    fiscal_start_year: int | None = None,
+    fiscal_end_year: int | None = None,
+    fiscal_start_quarter: int | None = None,
+    fiscal_end_quarter: int | None = None,
+    num_periods_forward: int | None = None,
+    num_periods_backward: int | None = None,
 ) -> str:
     """Get consensus analyst estimates (EPS, Revenue, EBITDA, etc.) with high/low/mean/median.
 
@@ -78,13 +77,13 @@ async def ciq_target_price(identifiers: list[str]) -> str:
 @mcp.tool()
 async def ciq_guidance(
     identifiers: list[str],
-    period_type: Optional[str] = None,
-    fiscal_start_year: Optional[int] = None,
-    fiscal_end_year: Optional[int] = None,
-    fiscal_start_quarter: Optional[int] = None,
-    fiscal_end_quarter: Optional[int] = None,
-    num_periods_forward: Optional[int] = None,
-    num_periods_backward: Optional[int] = None,
+    period_type: str | None = None,
+    fiscal_start_year: int | None = None,
+    fiscal_end_year: int | None = None,
+    fiscal_start_quarter: int | None = None,
+    fiscal_end_quarter: int | None = None,
+    num_periods_forward: int | None = None,
+    num_periods_backward: int | None = None,
 ) -> str:
     """Get company-issued financial guidance for future periods.
 

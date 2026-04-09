@@ -1,7 +1,7 @@
 """Pydantic input models for all CIQ MCP tools."""
 
+
 from pydantic import BaseModel, Field
-from typing import Optional
 
 from .enums import (
     BusinessRelationship,
@@ -11,12 +11,10 @@ from .enums import (
     EstimatePeriodType,
     FundingRole,
     PeriodType,
-    ResponseFormat,
     SegmentType,
     SortOrder,
     StatementType,
 )
-
 
 # ── Company ──────────────────────────────────────────────────────────────────
 
@@ -36,76 +34,76 @@ class BusinessRelationshipInput(IdentifiersInput):
 # ── Market Data ──────────────────────────────────────────────────────────────
 
 class PricesInput(IdentifiersInput):
-    start_date: Optional[str] = Field(None, description="YYYY-MM-DD. Null for latest.")
-    end_date: Optional[str] = Field(None, description="YYYY-MM-DD. Null for latest.")
+    start_date: str | None = Field(None, description="YYYY-MM-DD. Null for latest.")
+    end_date: str | None = Field(None, description="YYYY-MM-DD. Null for latest.")
     periodicity: str = Field("day", description="day, week, month, year")
     adjusted: bool = True
 
 
 class CapitalizationInput(IdentifiersInput):
     capitalization: CapitalizationType
-    start_date: Optional[str] = None
-    end_date: Optional[str] = None
+    start_date: str | None = None
+    end_date: str | None = None
 
 
 # ── Financials ───────────────────────────────────────────────────────────────
 
 class FinancialStatementInput(IdentifiersInput):
     statement: StatementType
-    period_type: Optional[PeriodType] = None
-    calendar_type: Optional[CalendarType] = None
-    start_year: Optional[int] = None
-    end_year: Optional[int] = None
-    start_quarter: Optional[int] = Field(None, ge=1, le=4)
-    end_quarter: Optional[int] = Field(None, ge=1, le=4)
-    num_periods: Optional[int] = Field(None, ge=1, le=99)
-    num_periods_back: Optional[int] = Field(None, ge=0, le=99)
+    period_type: PeriodType | None = None
+    calendar_type: CalendarType | None = None
+    start_year: int | None = None
+    end_year: int | None = None
+    start_quarter: int | None = Field(None, ge=1, le=4)
+    end_quarter: int | None = Field(None, ge=1, le=4)
+    num_periods: int | None = Field(None, ge=1, le=99)
+    num_periods_back: int | None = Field(None, ge=0, le=99)
 
 
 class FinancialLineItemInput(IdentifiersInput):
     line_item: str = Field(..., description="Financial line item name (e.g., revenue, ebitda, net_income)")
-    period_type: Optional[PeriodType] = None
-    calendar_type: Optional[CalendarType] = None
-    start_year: Optional[int] = None
-    end_year: Optional[int] = None
-    start_quarter: Optional[int] = Field(None, ge=1, le=4)
-    end_quarter: Optional[int] = Field(None, ge=1, le=4)
-    num_periods: Optional[int] = Field(None, ge=1, le=99)
-    num_periods_back: Optional[int] = Field(None, ge=0, le=99)
+    period_type: PeriodType | None = None
+    calendar_type: CalendarType | None = None
+    start_year: int | None = None
+    end_year: int | None = None
+    start_quarter: int | None = Field(None, ge=1, le=4)
+    end_quarter: int | None = Field(None, ge=1, le=4)
+    num_periods: int | None = Field(None, ge=1, le=99)
+    num_periods_back: int | None = Field(None, ge=0, le=99)
 
 
 class SegmentsInput(IdentifiersInput):
     segment_type: SegmentType
-    period_type: Optional[PeriodType] = None
-    calendar_type: Optional[CalendarType] = None
-    start_year: Optional[int] = None
-    end_year: Optional[int] = None
-    start_quarter: Optional[int] = Field(None, ge=1, le=4)
-    end_quarter: Optional[int] = Field(None, ge=1, le=4)
-    num_periods: Optional[int] = Field(None, ge=1, le=99)
-    num_periods_back: Optional[int] = Field(None, ge=0, le=99)
+    period_type: PeriodType | None = None
+    calendar_type: CalendarType | None = None
+    start_year: int | None = None
+    end_year: int | None = None
+    start_quarter: int | None = Field(None, ge=1, le=4)
+    end_quarter: int | None = Field(None, ge=1, le=4)
+    num_periods: int | None = Field(None, ge=1, le=99)
+    num_periods_back: int | None = Field(None, ge=0, le=99)
 
 
 # ── Estimates ────────────────────────────────────────────────────────────────
 
 class ConsensusEstimatesInput(IdentifiersInput):
-    period_type: Optional[EstimatePeriodType] = None
-    fiscal_start_year: Optional[int] = None
-    fiscal_end_year: Optional[int] = None
-    fiscal_start_quarter: Optional[int] = Field(None, ge=1, le=4)
-    fiscal_end_quarter: Optional[int] = Field(None, ge=1, le=4)
-    num_periods_forward: Optional[int] = Field(None, ge=0, le=99)
-    num_periods_backward: Optional[int] = Field(None, ge=0, le=99)
+    period_type: EstimatePeriodType | None = None
+    fiscal_start_year: int | None = None
+    fiscal_end_year: int | None = None
+    fiscal_start_quarter: int | None = Field(None, ge=1, le=4)
+    fiscal_end_quarter: int | None = Field(None, ge=1, le=4)
+    num_periods_forward: int | None = Field(None, ge=0, le=99)
+    num_periods_backward: int | None = Field(None, ge=0, le=99)
 
 
 class GuidanceInput(IdentifiersInput):
-    period_type: Optional[EstimatePeriodType] = None
-    fiscal_start_year: Optional[int] = None
-    fiscal_end_year: Optional[int] = None
-    fiscal_start_quarter: Optional[int] = Field(None, ge=1, le=4)
-    fiscal_end_quarter: Optional[int] = Field(None, ge=1, le=4)
-    num_periods_forward: Optional[int] = Field(None, ge=0, le=99)
-    num_periods_backward: Optional[int] = Field(None, ge=0, le=99)
+    period_type: EstimatePeriodType | None = None
+    fiscal_start_year: int | None = None
+    fiscal_end_year: int | None = None
+    fiscal_start_quarter: int | None = Field(None, ge=1, le=4)
+    fiscal_end_quarter: int | None = Field(None, ge=1, le=4)
+    num_periods_forward: int | None = Field(None, ge=0, le=99)
+    num_periods_backward: int | None = Field(None, ge=0, le=99)
 
 
 # ── Earnings ─────────────────────────────────────────────────────────────────
@@ -129,9 +127,9 @@ class AdvisorsInput(BaseModel):
 
 class FundingRoundsInput(IdentifiersInput):
     role: FundingRole
-    start_date: Optional[str] = None
-    end_date: Optional[str] = None
-    limit: Optional[int] = None
+    start_date: str | None = None
+    end_date: str | None = None
+    limit: int | None = None
     sort_order: SortOrder = SortOrder.DESC
 
 

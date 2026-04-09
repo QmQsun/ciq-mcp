@@ -2,12 +2,12 @@
 
 from . import (  # noqa: F401
     company,
-    market_data,
-    financials,
-    estimates,
     earnings,
+    estimates,
+    financials,
+    funding,
+    market_data,
     mergers,
     relationships,
-    funding,
     utilities,
 )

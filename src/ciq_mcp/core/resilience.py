@@ -4,8 +4,9 @@ CIQ API resilience layer — timeout, retry, and stale-cache fallback.
 
 import logging
 import time
+from collections.abc import Callable
 from concurrent.futures import TimeoutError as FuturesTimeoutError
-from typing import Any, Callable
+from typing import Any
 
 from .cache import get_cache
 from .executor import _executor

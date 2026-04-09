@@ -1,13 +1,14 @@
 """Shared utilities for CIQ MCP."""
 
-import time
 import logging
-from typing import Any, Callable, Coroutine
+import time
+from collections.abc import Callable, Coroutine
+from typing import Any
 
-from .core.metrics import get_metrics
-from .core.throttle import RequestThrottle
 from .core.cache import get_cache
+from .core.metrics import get_metrics
 from .core.session import KenshoSession
+from .core.throttle import RequestThrottle
 from .formatters import format_response, truncate_response  # noqa: F401
 
 logger = logging.getLogger(__name__)

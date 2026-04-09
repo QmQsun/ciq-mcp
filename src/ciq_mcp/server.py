@@ -15,10 +15,9 @@ import os
 
 logger = logging.getLogger(__name__)
 
-from ciq_mcp._mcp_instance import mcp  # noqa: E402, F401
-
 # Register all tool handlers
 import ciq_mcp.handlers  # noqa: E402, F401
+from ciq_mcp._mcp_instance import mcp  # noqa: E402, F401
 
 
 def main() -> None:
