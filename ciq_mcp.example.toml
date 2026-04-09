@@ -1,0 +1,40 @@
+# CIQ MCP Server Configuration — EXAMPLE
+# Copy this file to ciq_mcp.toml and fill in your credentials.
+# Override any value via environment variable: CIQ_MCP_<SECTION>_<KEY>
+# e.g., CIQ_MCP_CACHE_MAXSIZE=5000
+
+[auth]
+# Kensho authentication method: "keypair" | "refresh_token" | "browser"
+method = "browser"
+
+# --- keypair (recommended for production / remote deployment) ---
+# keypair_id = "your-keypair-id"
+# keypair_secret = "-----BEGIN RSA PRIVATE KEY-----\n...\n-----END RSA PRIVATE KEY-----"
+
+# --- refresh_token (development) ---
+# refresh_token = "your-refresh-token"
+
+[cache]
+maxsize = 2000
+ttl_prices = 30           # Near real-time
+ttl_company_info = 86400  # 24 hours
+ttl_financials = 604800   # 7 days
+ttl_estimates = 14400     # 4 hours
+ttl_earnings = 86400      # 24 hours
+ttl_transcripts = 604800  # 7 days
+ttl_mergers = 86400       # 24 hours
+ttl_funding = 86400       # 24 hours
+ttl_relationships = 86400 # 24 hours
+ttl_identifiers = 86400   # CUSIP/ISIN — 24 hours
+ttl_static = 86400        # Rarely changes
+
+[api]
+timeout = 30.0
+retries = 2
+backoff = 1.0
+max_per_minute = 60
+max_per_hour = 500
+
+[log]
+format = "text"   # "json" or "text"
+level = "INFO"
